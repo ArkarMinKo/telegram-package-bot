@@ -35,7 +35,7 @@ module.exports = async (bot, msg, session) => {
 
         SET 
             payment_last5 = ?,
-            status = 'waiting_admin'
+            status = 'pending'
 
         WHERE id = ?
 
