@@ -9,6 +9,10 @@ const ADMIN_IDS =
     process.env.ADMIN_IDS
         .split(",");
 
+function escapeHTML(str) {
+    if (!str) return '';
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 
 
 async function sendOrderToAdmins(bot, order) {
@@ -20,16 +24,16 @@ async function sendOrderToAdmins(bot, order) {
 ━━━━━━━━━━━━━━
 
 👤 Customer
-${order.name}
+${escapeHTML(order.name)}
 
 📱 Phone
-${order.phone}
+<code>${order.phone}</code>
 
 📡 Operator
-${order.operator}
+<code>${order.operator}</code>
 
 📦 Package
-${order.package_name}
+<code>${order.package_name}</code>
 
 💰 Price
 ${Number(order.package_price).toLocaleString()} Ks
@@ -63,6 +67,7 @@ ${order.payment_last5}
                 photoPath,
                 {
                     caption: message,
+                    parse_mode: "HTML",
                     reply_markup: adminKeyboard(order.id).reply_markup
                 }
             );
