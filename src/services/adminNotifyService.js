@@ -1,23 +1,15 @@
 const fs = require("fs");
 const path = require("path");
+const adminKeyboard = require("../keyboards/adminOrderKeyboard");
 
-const adminKeyboard =
-    require("../keyboards/adminOrderKeyboard");
-
-
-const ADMIN_IDS =
-    process.env.ADMIN_IDS
-        .split(",");
+const ADMIN_IDS = process.env.ADMIN_IDS.split(",");
 
 function escapeHTML(str) {
     if (!str) return '';
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-
 async function sendOrderToAdmins(bot, order) {
-
-
     const message = `
 🆕 NEW ORDER
 
@@ -27,35 +19,29 @@ async function sendOrderToAdmins(bot, order) {
 ${escapeHTML(order.name)}
 
 📱 Phone
-<code>${order.phone}</code>
+<code>${escapeHTML(order.phone)}</code>
 
 📡 Operator
-<code>${order.operator}</code>
+<code>${escapeHTML(order.operator)}</code>
 
 📦 Package
-<code>${order.package_name}</code>
+<code>${escapeHTML(order.package_name)}</code>
 
 💰 Price
 ${Number(order.package_price).toLocaleString()} Ks
 
 💳 Payment
-${order.payment_method}
+${escapeHTML(order.payment_method)}
 
 🔢 Last 5 Digits
-${order.payment_last5}
+${escapeHTML(order.payment_last5)}
 
 🆔 Order ID
-#${order.id}
+#${escapeHTML(order.id)}
 `;
 
-
-
     for (const adminId of ADMIN_IDS) {
-
         try {
-
-            const path = require("path");
-
             const photoPath = path.join(
                 __dirname,
                 "../../uploads",
@@ -73,19 +59,11 @@ ${order.payment_last5}
             );
 
         } catch (err) {
-
             console.error("Failed to send to admin:", adminId);
-
             console.error(err.response?.body || err.message);
-
         }
-
     }
-
-
-
 }
-
 
 module.exports = {
     sendOrderToAdmins
